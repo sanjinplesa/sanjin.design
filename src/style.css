@@ -223,7 +223,7 @@ article .prose { margin: 17px 0 22px; max-width: 70ch; }
 .shots-2 .frame:not([hidden]) ~ .frame { display: none; }
 .shots-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .feed { grid-column: 1 / -1; aspect-ratio: 1960 / 1345; }
-.feature { aspect-ratio: 1.5; }
+.feature { aspect-ratio: 1.28; }
 .frame {
   display: block;
   position: relative;
@@ -250,6 +250,9 @@ article .prose { margin: 17px 0 22px; max-width: 70ch; }
   inset: 0;
   object-fit: contain;
 }
+/* Crop to the desktop UI in the grid. The lightbox shows both devices. */
+.feature.live img { width: 162%; height: auto; inset: -16.8% auto auto -22%; }
+.feature.downloads img { width: 214%; height: auto; inset: -22.5% auto auto -51%; }
 .frame-video, .shots-2 .frame { aspect-ratio: 16 / 10; }
 .frame-video { cursor: pointer; background: #111; }
 .badge {
