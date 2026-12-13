@@ -3,34 +3,173 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="color-scheme" content="dark" />
-    <meta name="theme-color" content="#000000" />
-    <title>sanjin.design</title>
-    <link rel="icon" href="data:," />
+    <meta name="color-scheme" content="light dark" />
+    <title>Sanjin — Design Engineer &amp; Senior Product Designer</title>
+    <meta name="description" content="I’m Sanjin, a design engineer and senior product designer based in Zagreb. I led design for Grayjay Desktop and designed and built Inspect and ChargeOut." />
+    <!-- The saved theme is set before the page paints, so it never flashes the other one. -->
+    <script>
+      try { const t = localStorage.getItem('sanjin-theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch {}
+    </script>
+    <script defer src="https://analytics.sanjin.design/script.js" data-website-id="abaa515c-723d-4477-acb6-b7b26fb9e5e0"></script>
+    <link rel="icon" href="./public/media/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="/src/style.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./src/style.css" />
   </head>
-  <body>
+  <body id="top">
+    <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="arrow" viewBox="0 0 20 20"><path d="M4 10h12m-5-5 5 5-5 5"/></symbol>
+      <symbol id="external" viewBox="0 0 20 20"><path d="M5 15 15 5M6 5h9v9"/></symbol>
+      <symbol id="check" viewBox="0 0 20 20"><path d="m3.5 10 4 4 9-9"/></symbol>
+    </svg>
     <main class="page">
-      <div class="stage">
-        <h1 class="wordmark">sanjin.design</h1>
-      </div>
-      <footer class="footer">
-        <div class="intro">
-          <p class="eyebrow">Design &amp; development</p>
-          <p class="punchline">Good ideas.<br />Made real.</p>
+      <header class="intro">
+        <div class="intro-top">
+          <h1>Sanjin</h1>
+          <a class="text-link" href="#contact">Get in touch<svg class="icon down" aria-hidden="true"><use href="#arrow"/></svg></a>
+          <button class="theme-toggle icon-button" type="button" aria-label="Dark mode" title="Toggle dark mode" hidden>
+            <span aria-hidden="true"></span>
+          </button>
         </div>
-        <!-- Set the recipient once the contact address is confirmed. -->
-        <a class="contact" aria-disabled="true">
-          <span>Contact</span>
-          <span class="contact-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none"><path d="M6 18 18 6M6 6h12v12" /></svg>
-          </span>
-        </a>
+        <p class="role">Design Engineer &amp; Senior Product Designer</p>
+        <p class="about">I’ve spent 15 years designing digital products, from news apps to video platforms. These days I also write production code and build my own developer tools.</p>
+        <p class="status">Based in Zagreb, Croatia · Open to remote roles in Europe and the US</p>
+      </header>
+
+      <section class="work" aria-labelledby="selected-work">
+        <h2 id="selected-work">Selected work</h2>
+        <article>
+          <div class="work-head">
+            <img class="project-icon inspect" src="./public/media/inspect-icon.svg" alt="" width="32" height="32" />
+            <h3>Inspect</h3>
+            <span class="meta">Independent project · macOS</span>
+          </div>
+          <div class="prose">
+            <p>While working with Claude Code and Codex, I kept switching to DevTools to fine-tune spacing by eye. It was faster than prompting for every adjustment, but I lost my changes on refresh.</p>
+            <p>So I designed and built Inspect. I can select an element, adjust its styles visually, and save the changes directly to my source files.</p>
+          </div>
+          <figure class="shots">
+            <a class="frame frame-video" href="./public/media/inspect-demo.mp4" data-kind="video" data-caption="Inspect · Visual editing" aria-label="Play the 17-second Inspect demo">
+              <video src="./public/media/inspect-demo.mp4#t=0.1" preload="metadata" muted playsinline tabindex="-1" aria-hidden="true"></video>
+              <span class="badge"><svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2 1.6a.6.6 0 0 1 .9-.5l8 4.4a.6.6 0 0 1 0 1l-8 4.4A.6.6 0 0 1 2 10.4Z" fill="currentColor"/></svg>Play demo <span>0:17</span></span>
+            </a>
+            <figcaption>Using Inspect to fine-tune <a href="#chargeout">ChargeOut</a>, another project of mine.</figcaption>
+          </figure>
+        </article>
+
+        <article>
+          <div class="work-head">
+            <img class="project-icon" src="./public/media/grayjay-icon.png" alt="" width="32" height="32" />
+            <h3>Grayjay by FUTO</h3>
+            <span class="meta">Product Designer (Contract) · Desktop &amp; web</span>
+          </div>
+          <div class="prose">
+            <p>I led design for Grayjay’s first desktop app, defining its navigation, player controls, and visual language. I also designed and built the product website and later redesigned it.</p>
+            <p>I designed the mini player so you can browse while watching. Click a creator’s name and their channel opens while the video keeps playing in the corner.</p>
+            <p>Working directly with FUTO’s engineers, I helped bring Grayjay from Android to Windows, macOS, and Linux. The Linux version has passed 55,000 installs on Flathub.</p>
+          </div>
+          <div class="shots shots-3">
+            <a class="frame feed" href="./public/media/grayjay-feed.webp" data-caption="Grayjay · Home feed" aria-label="Enlarge Grayjay’s home feed">
+              <img src="./public/media/grayjay-feed.webp" alt="Grayjay Desktop with subscriptions in the sidebar and videos from multiple platforms in one grid" loading="lazy" />
+            </a>
+            <a class="frame feature" href="./public/media/grayjay-live.webp" data-caption="Grayjay · Live streams" aria-label="Enlarge Grayjay’s live player">
+              <img src="./public/media/grayjay-live.webp" alt="A live broadcast on desktop alongside the mobile player with live chat" loading="lazy" />
+            </a>
+            <a class="frame feature" href="./public/media/grayjay-offline.webp" data-caption="Grayjay · Offline playback" aria-label="Enlarge Grayjay’s downloads">
+              <img src="./public/media/grayjay-offline.webp" alt="Downloaded videos and storage usage on desktop and mobile" loading="lazy" />
+            </a>
+          </div>
+          <div class="project-links">
+            <a class="text-link" href="https://grayjay.app/" target="_blank" rel="noopener noreferrer">Grayjay website<svg class="icon" aria-hidden="true"><use href="#external"/></svg><span class="sr-only"> (opens in a new tab)</span></a>
+            <a class="text-link" href="https://grayjay-web.pages.dev/" target="_blank" rel="noopener noreferrer">Website redesign<svg class="icon" aria-hidden="true"><use href="#external"/></svg><span class="sr-only"> (opens in a new tab)</span></a>
+          </div>
+        </article>
+
+        <article id="chargeout">
+          <div class="work-head">
+            <img class="project-icon chargeout" src="./public/media/chargeout-icon.svg" alt="" width="32" height="32" />
+            <h3>ChargeOut</h3>
+            <span class="meta">Independent project · Design &amp; development</span>
+          </div>
+          <div class="prose">
+            <p>Two EV chargers can list the same price per kWh and still cost you different amounts. The total can depend on how long you stay plugged in and how you pay.</p>
+            <p>I researched and modelled pricing rules across 14 operators in Croatia. Then I designed and built ChargeOut so drivers can compare the cost of the same session, like charging from 10% to 80%, across networks.</p>
+          </div>
+          <div class="shots shots-2">
+            <a class="frame" href="./public/media/chargeout-2.png" data-dark-src="./public/media/chargeout-2-dark.png" data-caption="ChargeOut · Session comparison" aria-label="View ChargeOut screenshots, starting with the charging cost comparison">
+              <img src="./public/media/chargeout-2.png" alt="Charging from 10% to 80%, with operators ranked by total cost for the same session" loading="lazy" />
+            </a>
+            <a class="frame" href="./public/media/chargeout-1.png" data-dark-src="./public/media/chargeout-1-dark.png" data-caption="ChargeOut · Charging tools" aria-label="Enlarge the ChargeOut homepage">
+              <img src="./public/media/chargeout-1.png" alt="ChargeOut homepage with tools for comparing rates, payment methods, and charging costs" loading="lazy" />
+            </a>
+          </div>
+          <div class="project-links">
+            <a class="text-link" href="https://chargeout.eu" target="_blank" rel="noopener noreferrer">Visit ChargeOut<svg class="icon" aria-hidden="true"><use href="#external"/></svg><span class="sr-only"> (opens in a new tab)</span></a>
+          </div>
+        </article>
+      </section>
+
+      <section class="detail">
+        <h2>Previously</h2>
+        <div class="prose">
+          <h3>UK national news publisher</h3>
+          <p class="meta">Senior Product Designer · 5 years · Under NDA</p>
+          <p>I helped introduce dark mode across several news apps and contributed to the design token system they shared.</p>
+        </div>
+      </section>
+
+      <section class="detail">
+        <h2>How I work</h2>
+        <div class="prose">
+          <p>I work best in small teams, shaping the product with founders and engineers. I sketch in Figma and move into code early to try the interactions myself.</p>
+          <p>Where does keyboard focus go when a dialog closes? If a save fails, can you try again without losing your work? I like working through questions like these in the actual interface.</p>
+          <p>I build with React, Next.js, Astro, and Tailwind CSS, often with the help of AI coding agents.</p>
+        </div>
+      </section>
+
+      <section class="detail" id="contact" tabindex="-1">
+        <h2>Get in touch</h2>
+        <div class="prose">
+          <p>I’d especially like to hear from teams building developer tools or AI products.</p>
+          <div class="email">
+            <a href="mailto:hello@sanjin.design">hello@sanjin.design</a>
+            <button type="button" class="icon-button copy" aria-label="Copy email address" title="Copy email address" hidden>
+              <svg class="icon" aria-hidden="true" viewBox="0 0 20 20"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M13 4.5A1.5 1.5 0 0 0 11.5 3h-7A1.5 1.5 0 0 0 3 4.5v7A1.5 1.5 0 0 0 4.5 13"/></svg>
+              <svg class="icon" aria-hidden="true"><use href="#check"/></svg>
+            </button>
+            <span role="status" class="copy-status"></span>
+          </div>
+          <nav class="social" aria-label="Social profiles">
+            <a class="text-link" href="https://www.linkedin.com/in/splesa/" target="_blank" rel="noopener noreferrer">LinkedIn<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+            <a class="text-link" href="https://github.com/sanjinplesa" target="_blank" rel="noopener noreferrer">GitHub<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+            <a class="text-link" href="https://x.com/sanjinplesa" target="_blank" rel="noopener noreferrer">X<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+          </nav>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <span>© 2026 Sanjin</span>
+        <a class="text-link" href="#top">Back to top<svg class="icon up" aria-hidden="true"><use href="#arrow"/></svg></a>
       </footer>
     </main>
-    <script type="module" src="/src/main.js"></script>
+
+    <dialog class="lightbox" aria-label="Media viewer" aria-describedby="caption">
+      <figure>
+        <button class="icon-button close" type="button" aria-label="Close viewer" autofocus>
+          <svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 4.5l11 11m0-11-11 11"/></svg>
+        </button>
+        <div class="lightbox-frame"></div>
+        <figcaption>
+          <span id="caption" aria-live="polite"></span>
+          <div class="controls">
+            <button class="icon-button prev" type="button" aria-label="Previous image"><svg class="icon left" aria-hidden="true"><use href="#arrow"/></svg></button>
+            <span class="counter"></span>
+            <button class="icon-button next" type="button" aria-label="Next image"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+          </div>
+        </figcaption>
+      </figure>
+    </dialog>
+    <script defer src="./src/main.js"></script>
   </body>
 </html>
