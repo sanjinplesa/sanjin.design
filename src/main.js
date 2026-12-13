@@ -30,6 +30,82 @@ toggle.addEventListener('click', () => {
   try { localStorage.setItem('sanjin-theme', next); } catch {}
 });
 
+// This is a one-page site. Send at most one page view per load, only after opt-in.
+const analyticsChoice = document.querySelector('#analytics-choice');
+const analyticsStatus = document.querySelector('#analytics-status');
+const consentBanner = document.querySelector('.consent');
+const privacy = document.querySelector('#privacy');
+const consentKey = 'sanjin-analytics-v1';
+const consentLifetime = 90 * 24 * 60 * 60 * 1000;
+let counted = false;
+
+function updateAnalytics(allowed) {
+  consentBanner.hidden = allowed !== null;
+  analyticsChoice.checked = allowed === true;
+  analyticsStatus.textContent = allowed ? 'Analytics on' : 'Analytics off';
+  if (!allowed || counted || location.origin !== 'https://sanjin.design') return;
+
+  counted = true;
+  // Use Umami's events API without loading a tracker or sending URL parameters.
+  fetch('https://analytics.sanjin.design/api/send', {
+    method: 'POST',
+    credentials: 'omit',
+    referrerPolicy: 'no-referrer',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      type: 'event',
+      payload: {
+        website: 'abaa515c-723d-4477-acb6-b7b26fb9e5e0',
+        hostname: location.hostname,
+        url: '/',
+        title: document.title,
+      },
+    }),
+  }).catch(() => { /* Keep the portfolio usable when analytics is blocked. */ });
+}
+
+function readConsent() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(consentKey));
+    if (typeof saved?.allowed === 'boolean' && saved.expires > Date.now()) return saved.allowed;
+    if (saved) localStorage.removeItem(consentKey);
+  } catch { /* Storage is optional. */ }
+  return null;
+}
+
+function chooseAnalytics(allowed) {
+  try {
+    const expires = Date.now() + consentLifetime;
+    localStorage.setItem(consentKey, JSON.stringify({ allowed, expires }));
+  } catch { /* The choice lasts for this page only. */ }
+  updateAnalytics(allowed);
+}
+
+if (navigator.globalPrivacyControl || navigator.doNotTrack === '1') {
+  analyticsStatus.textContent = 'Analytics off by browser preference';
+} else {
+  analyticsChoice.closest('label').hidden = false;
+  analyticsChoice.addEventListener('change', () => chooseAnalytics(analyticsChoice.checked));
+  for (const button of consentBanner.querySelectorAll('button')) {
+    button.addEventListener('click', () => chooseAnalytics(button.value === 'accept'));
+  }
+  consentBanner.querySelector('a').addEventListener('click', () => {
+    privacy.open = true;
+    privacy.querySelector('summary').focus({ preventScroll: true });
+  });
+  new ResizeObserver(() => {
+    const height = getComputedStyle(consentBanner).position === 'sticky' ? consentBanner.offsetHeight : 0;
+    root.style.setProperty('--consent-height', height + 'px');
+  }).observe(consentBanner);
+  window.addEventListener('storage', event => {
+    if (event.key === consentKey || event.key === null) updateAnalytics(readConsent());
+  });
+  window.addEventListener('pageshow', event => {
+    if (event.persisted) updateAnalytics(readConsent());
+  });
+  updateAnalytics(readConsent());
+}
+
 const copy = document.querySelector('.copy');
 const statusText = document.querySelector('.copy-status');
 let resetCopy;

@@ -1,47 +1,44 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="utf-8">
   <title>Portfolio share image</title>
   <meta name="robots" content="noindex">
   <link rel="stylesheet" href="../src/style.css">
   <style>
-    body { width: 1200px; height: 630px; position: relative; overflow: hidden; background: #fafafa; color: #141414; }
-    body::before {
-      content: ""; position: absolute; inset: 0;
-      background: radial-gradient(circle, #ced1d6 1.45px, transparent 1.85px) 0 0 / 24px 24px;
-      mask-image: linear-gradient(90deg, transparent 41%, black 70%);
+    /* Capture this page at 1200 × 630, 1×. */
+    body {
+      display: grid;
+      place-items: center;
+      width: 1200px;
+      height: 630px;
+      background: #fafafa;
+      color: #141414;
     }
-    main { position: absolute; top: 158px; left: 80px; }
-    h1 { font-size: 100px; line-height: 1.08; letter-spacing: -.038em; margin-left: -5px; }
-    p { color: #545454; margin-top: 21px; font-size: 47px; line-height: 1.15; letter-spacing: -.04em; }
-    footer { display: flex; align-items: center; gap: 16px; position: absolute; bottom: 76px; left: 85px; font-size: 30px; letter-spacing: -.03em; font-weight: 500; }
-    footer::before { content: ""; background: #20b36a; width: 14px; height: 14px; border-radius: 50%; box-shadow: 0 0 0 6px #20b36a20; }
-    aside { position: absolute; top: 165px; left: 759px; width: 300px; height: 300px; transform: rotate(9deg); }
-    img { position: absolute; inset: 16px; width: 268px; height: 268px; filter: drop-shadow(0 16px 16px #0f172a20) drop-shadow(0 2px 3px #0f172a1c); }
-    svg { position: absolute; overflow: visible; }
+    main { text-align: center; }
+    h1 {
+      margin: 0;
+      font-size: 158px;
+      font-weight: 600;
+      line-height: 1;
+      letter-spacing: -.045em;
+      padding-right: .045em;
+      transform: translateY(-.075em);
+    }
+    span { color: #205bff; }
+    p {
+      margin-top: 21px;
+      font-size: 41px;
+      line-height: 1.2;
+      letter-spacing: -.032em;
+      color: #525252;
+    }
   </style>
 </head>
 <body>
   <main>
-    <h1>Sanjin Pleša</h1>
-    <p>Design Engineer &amp;<br>Senior Product Designer</p>
+    <h1>sanjin<span>.</span>design</h1>
+    <p>Design Engineer &amp; Senior Product Designer</p>
   </main>
-  <aside>
-    <img src="/media/favicon.svg" alt="">
-    <svg width="300" height="300" viewBox="0 0 300 300">
-      <g stroke="#2185f9" stroke-width="3">
-        <rect width="300" height="300" fill="none"/>
-        <g fill="#fff">
-          <rect x="-9" y="-9" width="18" height="18"/>
-          <rect x="291" y="-9" width="18" height="18"/>
-          <rect x="-9" y="291" width="18" height="18"/>
-          <rect x="291" y="291" width="18" height="18"/>
-        </g>
-      </g>
-      <path transform="translate(282 271) rotate(-17)" d="M0 0V94L23 72L41 109L59 100L41 64L76 62Z" fill="#141414" stroke="#fff" stroke-width="6" stroke-linejoin="round" style="filter:drop-shadow(0 4px 5px #0003)"/>
-    </svg>
-  </aside>
-  <footer>sanjin.design</footer>
 </body>
 </html>

@@ -16,17 +16,17 @@
     <meta property="og:url" content="https://sanjin.design/" />
     <meta property="og:title" content="Sanjin Pleša — Design Engineer &amp; Senior Product Designer" />
     <meta property="og:description" content="I led design for Grayjay Desktop and designed and built Inspect and ChargeOut. Explore my work across developer tools, video, and EV charging." />
-    <meta property="og:image" content="https://sanjin.design/media/share.png" />
+    <meta property="og:image" content="https://sanjin.design/media/share.png?v=2" />
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Sanjin Pleša, Design Engineer and Senior Product Designer, beside an S monogram selected with a cursor." />
+    <meta property="og:image:alt" content="sanjin.design — Design Engineer &amp; Senior Product Designer" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:creator" content="@sanjinplesa" />
     <meta name="twitter:title" content="Sanjin Pleša — Design Engineer &amp; Senior Product Designer" />
     <meta name="twitter:description" content="I led design for Grayjay Desktop and designed and built Inspect and ChargeOut. Explore my work across developer tools, video, and EV charging." />
-    <meta name="twitter:image" content="https://sanjin.design/media/share.png" />
-    <meta name="twitter:image:alt" content="Sanjin Pleša, Design Engineer and Senior Product Designer, beside an S monogram selected with a cursor." />
+    <meta name="twitter:image" content="https://sanjin.design/media/share.png?v=2" />
+    <meta name="twitter:image:alt" content="sanjin.design — Design Engineer &amp; Senior Product Designer" />
 
     <script type="application/ld+json">
       {
@@ -67,7 +67,6 @@
     <script>
       try { const t = localStorage.getItem('sanjin-theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch {}
     </script>
-    <script defer src="https://analytics.sanjin.design/script.js" data-website-id="abaa515c-723d-4477-acb6-b7b26fb9e5e0"></script>
     <link rel="icon" href="./public/favicon.ico" sizes="16x16 32x32 48x48" />
     <link rel="icon" href="./public/media/favicon-96.png" type="image/png" sizes="96x96" />
     <link rel="icon" href="./public/media/favicon.svg" type="image/svg+xml" sizes="any" />
@@ -105,8 +104,8 @@
             <span class="meta">Independent project · macOS</span>
           </div>
           <div class="prose">
-            <p>While working with Claude Code and Codex, I kept switching to DevTools to fine-tune spacing by eye. It was faster than prompting for every adjustment, but I lost my changes on refresh.</p>
-            <p>So I designed and built Inspect. I can select an element, adjust its styles visually, and save the changes directly to my source files.</p>
+            <p>When I moved from Webflow to Cursor, I missed being able to click a heading and adjust its size by eye. Asking an agent to move something 20 pixels took longer than making the change myself.</p>
+            <p>So I designed and built Inspect. Select an element in a local project, adjust its padding, and Inspect writes the change directly to the CSS rule or Tailwind class that controls it. Going from <code>p-6</code> to <code>p-8</code> takes no prompt and uses no tokens.</p>
           </div>
           <figure class="shots">
             <a class="frame frame-video" href="./public/media/inspect-demo.mp4" data-kind="video" data-caption="Inspect · Visual editing" aria-label="Play the 17-second Inspect demo">
@@ -184,14 +183,13 @@
         <div class="prose">
           <p>I work best in small teams, shaping the product with founders and engineers. I sketch in Figma and move into code early to try the interactions myself.</p>
           <p>Where does keyboard focus go when a dialog closes? If a save fails, can you try again without losing your work? I like working through questions like these in the actual interface.</p>
-          <p>I build with React, Next.js, Astro, and Tailwind CSS, often with the help of AI coding agents.</p>
+          <p>I build with TypeScript, React, Next.js, and Tailwind CSS. I use coding agents for larger changes and fine-tune the interface myself in Inspect.</p>
         </div>
       </section>
 
       <section class="detail" id="contact" tabindex="-1">
         <h2>Get in touch</h2>
         <div class="prose">
-          <p>I’d especially like to hear from teams building developer tools or AI products.</p>
           <div class="email">
             <a href="mailto:hello@sanjin.design">hello@sanjin.design</a>
             <button type="button" class="icon-button copy" aria-label="Copy email address" title="Copy email address" hidden>
@@ -209,10 +207,35 @@
       </section>
 
       <footer class="footer">
-        <span>© 2026 Sanjin</span>
-        <a class="text-link" href="#top">Back to top<svg class="icon up" aria-hidden="true"><use href="#arrow"/></svg></a>
+        <div class="footer-row">
+          <span>© 2026 Sanjin</span>
+          <a class="text-link" href="#top">Back to top<svg class="icon up" aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+        <details id="privacy">
+          <summary>Privacy <span id="analytics-status">Analytics off</span></summary>
+          <div class="prose">
+            <p id="analytics-info">With your permission, I use self-hosted Umami to count visits and see which countries, regions and cities visitors come from. Umami uses your IP address and browser information to estimate your location and distinguish visits. It doesn’t store your IP address in the analytics record.</p>
+            <label class="analytics-choice" hidden>
+              <input type="checkbox" id="analytics-choice" aria-describedby="analytics-info analytics-storage" autocomplete="off" />
+              Allow visitor analytics
+            </label>
+            <p id="analytics-storage">Analytics is optional. You can change your choice here at any time. This browser remembers your decision for up to 90 days and your theme preference until you change it or clear site data. Turning analytics off stops future collection.</p>
+            <p>I’m Sanjin Pleša, based in Zagreb, Croatia. I use Cloudflare to deliver and protect this site. It processes IP addresses and request information and may set security cookies. My legitimate interest is keeping the site available and secure. <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare’s privacy policy</a> explains its international transfers and safeguards.</p>
+            <p>I keep visit data for as long as needed to compare traffic over time. To ask about your data, request access, correction, erasure, restriction or portability, or object to processing, email <a href="mailto:hello@sanjin.design">hello@sanjin.design</a>. You can also contact <a href="https://azop.hr/">Croatia’s data protection authority</a>.</p>
+          </div>
+        </details>
       </footer>
     </main>
+
+    <aside class="consent" aria-label="Visitor analytics" hidden>
+      <div class="consent-inner">
+        <p>Can I use Umami to count visits by city? No tracking cookies. <a href="#privacy">Privacy</a></p>
+        <div class="consent-actions">
+          <button type="button" value="accept">Accept</button>
+          <button type="button" value="decline">Decline</button>
+        </div>
+      </div>
+    </aside>
 
     <dialog class="lightbox" aria-label="Media viewer" aria-describedby="caption">
       <figure>

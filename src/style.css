@@ -141,7 +141,7 @@ button {
   letter-spacing: -.012em;
 }
 .intro { margin-bottom: clamp(42px, 7vw, 64px); }
-.intro-top, .work-head, .footer, .lightbox figcaption, .controls, .email {
+.intro-top, .work-head, .footer-row, .lightbox figcaption, .controls, .email {
   display: flex;
   align-items: center;
 }
@@ -296,8 +296,59 @@ article .prose { margin: 17px 0 22px; max-width: 70ch; }
 .copy:not(.copied) svg:last-child, .copy.copied svg:first-child { display: none; }
 .copy-status { position: absolute; left: 0; bottom: -13px; font-size: 12px; }
 .social { padding-top: 2px; }
-.footer { justify-content: space-between; padding-top: 18px; }
+.footer { padding-top: 18px; }
+.footer-row { justify-content: space-between; }
 .footer .text-link { font-size: inherit; color: inherit; }
+#privacy summary { cursor: pointer; width: fit-content; padding-block: 12px; }
+#privacy summary:hover, #privacy[open] summary { color: var(--fg); }
+#analytics-status::before { content: " · "; }
+#privacy .prose { max-width: 70ch; font-size: 14px; line-height: 1.6; }
+#privacy a { text-decoration: underline; text-underline-offset: 3px; }
+.analytics-choice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  width: fit-content;
+  cursor: pointer;
+  font-weight: 500;
+  color: var(--fg);
+}
+.analytics-choice input { margin: 0; width: 18px; height: 18px; accent-color: var(--fg); }
+
+html { scroll-padding-bottom: var(--consent-height, 0px); }
+.consent {
+  position: sticky;
+  bottom: 0;
+  background: var(--bg);
+  border-top: 1px solid var(--border);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.consent-inner {
+  max-width: 744px;
+  margin-inline: auto;
+  padding: 14px var(--page-gutter);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 24px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.consent p { flex: 1 1 320px; color: var(--muted); }
+.consent a { color: var(--fg); text-decoration: underline; text-underline-offset: 3px; }
+.consent-actions { flex: 1 0 180px; display: flex; gap: 8px; }
+.consent button {
+  flex: 1;
+  min-height: 44px;
+  border: 1px solid var(--border-hover);
+  border-radius: 8px;
+  font-weight: 500;
+}
+.consent button:hover { background: var(--surface); border-color: var(--muted); }
+@media (max-height: 380px) {
+  .consent { position: static; }
+}
 
 .lightbox {
   inset: 0;
