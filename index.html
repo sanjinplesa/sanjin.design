@@ -4,17 +4,76 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
-    <title>Sanjin — Design Engineer &amp; Senior Product Designer</title>
-    <meta name="description" content="I’m Sanjin, a design engineer and senior product designer based in Zagreb. I led design for Grayjay Desktop and designed and built Inspect and ChargeOut." />
+    <meta name="theme-color" content="#fafafa" />
+    <title>Sanjin Pleša — Design Engineer &amp; Senior Product Designer</title>
+    <meta name="description" content="Sanjin Pleša is a design engineer and senior product designer based in Zagreb. Explore his work on Inspect, Grayjay Desktop, and ChargeOut." />
+    <meta name="author" content="Sanjin Pleša" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="https://sanjin.design/" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Sanjin Pleša" />
+    <meta property="og:url" content="https://sanjin.design/" />
+    <meta property="og:title" content="Sanjin Pleša — Design Engineer &amp; Senior Product Designer" />
+    <meta property="og:description" content="I led design for Grayjay Desktop and designed and built Inspect and ChargeOut. Explore my work across developer tools, video, and EV charging." />
+    <meta property="og:image" content="https://sanjin.design/media/share.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Sanjin Pleša, Design Engineer and Senior Product Designer, beside an S monogram selected with a cursor." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:creator" content="@sanjinplesa" />
+    <meta name="twitter:title" content="Sanjin Pleša — Design Engineer &amp; Senior Product Designer" />
+    <meta name="twitter:description" content="I led design for Grayjay Desktop and designed and built Inspect and ChargeOut. Explore my work across developer tools, video, and EV charging." />
+    <meta name="twitter:image" content="https://sanjin.design/media/share.png" />
+    <meta name="twitter:image:alt" content="Sanjin Pleša, Design Engineer and Senior Product Designer, beside an S monogram selected with a cursor." />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://sanjin.design/#website",
+            "url": "https://sanjin.design/",
+            "name": "Sanjin Pleša",
+            "alternateName": "sanjin.design",
+            "inLanguage": "en"
+          },
+          {
+            "@type": "ProfilePage",
+            "@id": "https://sanjin.design/#profile",
+            "url": "https://sanjin.design/",
+            "name": "Sanjin Pleša — Design Engineer & Senior Product Designer",
+            "isPartOf": { "@id": "https://sanjin.design/#website" },
+            "mainEntity": {
+              "@type": "Person",
+              "@id": "https://sanjin.design/#sanjin",
+              "name": "Sanjin Pleša",
+              "jobTitle": ["Design Engineer", "Senior Product Designer"],
+              "url": "https://sanjin.design/",
+              "homeLocation": { "@type": "Place", "name": "Zagreb, Croatia" },
+              "sameAs": [
+                "https://www.linkedin.com/in/splesa/",
+                "https://github.com/sanjinplesa",
+                "https://x.com/sanjinplesa"
+              ]
+            }
+          }
+        ]
+      }
+    </script>
     <!-- The saved theme is set before the page paints, so it never flashes the other one. -->
     <script>
       try { const t = localStorage.getItem('sanjin-theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch {}
     </script>
     <script defer src="https://analytics.sanjin.design/script.js" data-website-id="abaa515c-723d-4477-acb6-b7b26fb9e5e0"></script>
-    <link rel="icon" href="./public/media/favicon.svg" type="image/svg+xml" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="icon" href="./public/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="icon" href="./public/media/favicon-96.png" type="image/png" sizes="96x96" />
+    <link rel="icon" href="./public/media/favicon.svg" type="image/svg+xml" sizes="any" />
+    <link rel="apple-touch-icon" href="./public/media/apple-touch-icon.png" sizes="180x180" />
+    <link rel="manifest" href="./public/site.webmanifest" />
+    <link rel="preload" href="./src/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="./src/style.css" />
   </head>
   <body id="top">
@@ -26,7 +85,7 @@
     <main class="page">
       <header class="intro">
         <div class="intro-top">
-          <h1>Sanjin</h1>
+          <h1>Sanjin<span class="sr-only"> Pleša</span></h1>
           <a class="text-link" href="#contact">Get in touch<svg class="icon down" aria-hidden="true"><use href="#arrow"/></svg></a>
           <button class="theme-toggle icon-button" type="button" aria-label="Dark mode" title="Toggle dark mode" hidden>
             <span aria-hidden="true"></span>
@@ -39,7 +98,7 @@
 
       <section class="work" aria-labelledby="selected-work">
         <h2 id="selected-work">Selected work</h2>
-        <article>
+        <article id="inspect">
           <div class="work-head">
             <img class="project-icon inspect" src="./public/media/inspect-icon.svg" alt="" width="32" height="32" />
             <h3>Inspect</h3>
@@ -51,14 +110,14 @@
           </div>
           <figure class="shots">
             <a class="frame frame-video" href="./public/media/inspect-demo.mp4" data-kind="video" data-caption="Inspect · Visual editing" aria-label="Play the 17-second Inspect demo">
-              <video src="./public/media/inspect-demo.mp4#t=0.1" preload="metadata" muted playsinline tabindex="-1" aria-hidden="true"></video>
+              <img src="./public/media/inspect-poster.webp" width="1440" height="900" alt="Inspect editing ChargeOut in desktop and mobile layouts" fetchpriority="high" />
               <span class="badge"><svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2 1.6a.6.6 0 0 1 .9-.5l8 4.4a.6.6 0 0 1 0 1l-8 4.4A.6.6 0 0 1 2 10.4Z" fill="currentColor"/></svg>Play demo <span>0:17</span></span>
             </a>
             <figcaption>Using Inspect to fine-tune <a href="#chargeout">ChargeOut</a>, another project of mine.</figcaption>
           </figure>
         </article>
 
-        <article>
+        <article id="grayjay">
           <div class="work-head">
             <img class="project-icon" src="./public/media/grayjay-icon.png" alt="" width="32" height="32" />
             <h3>Grayjay by FUTO</h3>
@@ -71,13 +130,13 @@
           </div>
           <div class="shots shots-3">
             <a class="frame feed" href="./public/media/grayjay-feed.webp" data-caption="Grayjay · Home feed" aria-label="Enlarge Grayjay’s home feed">
-              <img src="./public/media/grayjay-feed.webp" alt="Grayjay Desktop with subscriptions in the sidebar and videos from multiple platforms in one grid" loading="lazy" />
+              <img src="./public/media/grayjay-feed.webp" width="1960" height="1345" alt="Grayjay Desktop with subscriptions in the sidebar and videos from multiple platforms in one grid" loading="lazy" />
             </a>
             <a class="frame feature" href="./public/media/grayjay-live.webp" data-caption="Grayjay · Live streams" aria-label="Enlarge Grayjay’s live player">
-              <img src="./public/media/grayjay-live.webp" alt="A live broadcast on desktop alongside the mobile player with live chat" loading="lazy" />
+              <img src="./public/media/grayjay-live.webp" width="1320" height="876" alt="A live broadcast on desktop alongside the mobile player with live chat" loading="lazy" />
             </a>
             <a class="frame feature" href="./public/media/grayjay-offline.webp" data-caption="Grayjay · Offline playback" aria-label="Enlarge Grayjay’s downloads">
-              <img src="./public/media/grayjay-offline.webp" alt="Downloaded videos and storage usage on desktop and mobile" loading="lazy" />
+              <img src="./public/media/grayjay-offline.webp" width="1320" height="876" alt="Downloaded videos and storage usage on desktop and mobile" loading="lazy" />
             </a>
           </div>
           <div class="project-links">
@@ -97,11 +156,11 @@
             <p>I researched and modelled pricing rules across 14 operators in Croatia. Then I designed and built ChargeOut so drivers can compare the cost of the same session, like charging from 10% to 80%, across networks.</p>
           </div>
           <div class="shots shots-2">
-            <a class="frame" href="./public/media/chargeout-2.png" data-dark-src="./public/media/chargeout-2-dark.png" data-caption="ChargeOut · Session comparison" aria-label="View ChargeOut screenshots, starting with the charging cost comparison">
-              <img src="./public/media/chargeout-2.png" alt="Charging from 10% to 80%, with operators ranked by total cost for the same session" loading="lazy" />
+            <a class="frame" href="./public/media/chargeout-1.png" data-dark-src="./public/media/chargeout-1-dark.png" data-caption="ChargeOut · Homepage" aria-label="View ChargeOut screenshots, starting with the homepage">
+              <img src="./public/media/chargeout-1.png" width="1440" height="900" alt="ChargeOut homepage with tools for comparing rates, payment methods, and charging costs" loading="lazy" />
             </a>
-            <a class="frame" href="./public/media/chargeout-1.png" data-dark-src="./public/media/chargeout-1-dark.png" data-caption="ChargeOut · Charging tools" aria-label="Enlarge the ChargeOut homepage">
-              <img src="./public/media/chargeout-1.png" alt="ChargeOut homepage with tools for comparing rates, payment methods, and charging costs" loading="lazy" />
+            <a class="frame" href="./public/media/chargeout-2.png" data-dark-src="./public/media/chargeout-2-dark.png" data-caption="ChargeOut · Session comparison" aria-label="Enlarge the charging cost comparison">
+              <img src="./public/media/chargeout-2.png" width="1440" height="900" alt="Charging from 10% to 80%, with operators ranked by total cost for the same session" loading="lazy" />
             </a>
           </div>
           <div class="project-links">

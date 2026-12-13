@@ -1,6 +1,7 @@
 const root = document.documentElement;
 const toggle = document.querySelector('.theme-toggle');
 const systemTheme = matchMedia('(prefers-color-scheme: dark)');
+const themeColor = document.querySelector('meta[name="theme-color"]');
 const themedFrames = [...document.querySelectorAll('.frame[data-dark-src]')].map(link => ({
   link,
   image: link.querySelector('img'),
@@ -10,6 +11,7 @@ const themedFrames = [...document.querySelectorAll('.frame[data-dark-src]')].map
 
 function updateTheme() {
   const dark = root.dataset.theme ? root.dataset.theme === 'dark' : systemTheme.matches;
+  themeColor.content = getComputedStyle(root).getPropertyValue('--bg').trim();
   toggle.setAttribute('aria-pressed', String(dark));
   toggle.title = dark ? 'Switch to light mode' : 'Switch to dark mode';
   for (const { link, image, lightSrc, darkSrc } of themedFrames) {

@@ -1,0 +1,13 @@
+{
+  "name": "Sanjin Pleša — Design Engineer & Senior Product Designer",
+  "short_name": "Sanjin",
+  "lang": "en",
+  "start_url": "./",
+  "display": "browser",
+  "background_color": "#fafafa",
+  "theme_color": "#fafafa",
+  "icons": [
+    { "src": "media/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "media/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

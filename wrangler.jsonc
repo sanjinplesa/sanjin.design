@@ -1,0 +1,16 @@
+{
+  "name": "sanjin-design",
+  "account_id": "363394bd0722b20f345330121f3445e2",
+  "compatibility_date": "2026-10-01",
+  "workers_dev": true,
+  "preview_urls": true,
+  "assets": {
+    "directory": "./dist"
+  },
+  "observability": {
+    "enabled": true
+  },
+  "routes": [
+    { "pattern": "sanjin.design/*", "zone_name": "sanjin.design" }
+  ]
+}

@@ -9,7 +9,7 @@ export default defineConfig({
       order: 'pre',
       handler(html) {
         return html
-          .replaceAll('./public/media/', '/media/')
+          .replaceAll('./public/', '/')
           .replace('<script defer src="./src/main.js">', '<script type="module" src="./src/main.js">');
       },
     },
