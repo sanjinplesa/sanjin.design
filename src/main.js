@@ -138,7 +138,34 @@ let frames = [];
 let index = 0;
 updateTheme();
 
+// The static host returns the whole MP4 for range requests. A local blob
+// lets the browser seek through this short demo, even on mobile.
+async function loadDemo(video, url) {
+  if (location.protocol === 'file:') {
+    video.src = url;
+    return;
+  }
+  try {
+    const response = await fetch(url);
+    if (!response.ok) throw new Error(response.statusText);
+    const blob = await response.blob();
+    if (video.isConnected) video.src = URL.createObjectURL(blob);
+  } catch {
+    if (video.isConnected) video.src = url;
+  }
+}
+
+function clearStage() {
+  const video = stage.querySelector('video');
+  if (video) {
+    video.pause();
+    if (video.src.startsWith('blob:')) URL.revokeObjectURL(video.src);
+  }
+  stage.replaceChildren();
+}
+
 function showFrame(position) {
+  clearStage();
   index = (position + frames.length) % frames.length;
   const link = frames[index];
   const label = link.dataset.caption;
@@ -148,13 +175,15 @@ function showFrame(position) {
     media.controls = true;
     media.autoplay = true;
     media.playsInline = true;
+    media.poster = link.querySelector('img').src;
     media.setAttribute('aria-label', label);
+    loadDemo(media, link.href);
   } else {
     media = new Image();
     media.alt = link.querySelector('img').alt;
+    media.src = link.href;
   }
-  media.src = link.href;
-  stage.replaceChildren(media);
+  stage.append(media);
   caption.textContent = label;
   controls.hidden = frames.length === 1;
   counter.textContent = (index + 1) + ' / ' + frames.length;
@@ -189,7 +218,6 @@ viewer.addEventListener('click', event => {
   if (event.target === viewer || event.target.closest('.close')) viewer.close();
 });
 viewer.addEventListener('close', () => {
-  stage.querySelector('video')?.pause();
-  stage.replaceChildren();
+  clearStage();
   frames = [];
 });
