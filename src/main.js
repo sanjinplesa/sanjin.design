@@ -1,4 +1,20 @@
 const root = document.documentElement;
+const clock = document.querySelector('.local-time');
+const zagrebTime = new Intl.DateTimeFormat('en-GB', {
+  timeZone: 'Europe/Zagreb', hour: '2-digit', minute: '2-digit',
+});
+let clockTimer;
+function updateClock() {
+  clearTimeout(clockTimer);
+  if (document.hidden) return;
+  const now = Date.now();
+  clock.dateTime = clock.textContent = zagrebTime.format(now);
+  clock.hidden = false;
+  clockTimer = setTimeout(updateClock, 60000 - now % 60000);
+}
+document.addEventListener('visibilitychange', updateClock);
+updateClock();
+
 const toggle = document.querySelector('.theme-toggle');
 const systemTheme = matchMedia('(prefers-color-scheme: dark)');
 const themeColor = document.querySelector('meta[name="theme-color"]');

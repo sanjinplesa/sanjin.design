@@ -84,15 +84,19 @@
     <main class="page">
       <header class="intro">
         <div class="intro-top">
-          <h1>Sanjin<span class="sr-only"> Pleša</span></h1>
+          <h1>Sanjin Plesa</h1>
           <a class="text-link" href="#contact">Get in touch<svg class="icon down" aria-hidden="true"><use href="#arrow"/></svg></a>
           <button class="theme-toggle icon-button" type="button" aria-label="Dark mode" title="Toggle dark mode" hidden>
             <span aria-hidden="true"></span>
           </button>
         </div>
+        <p class="pronunciation">/ˈsa.ɲin ˈple.ʃa/</p>
         <p class="role">Design Engineer &amp; Senior Product Designer</p>
-        <p class="about">I’ve spent 15 years designing digital products, from news apps to video platforms. These days I also write production code and build my own developer tools.</p>
-        <p class="status">Based in Zagreb, Croatia · Open to remote roles in Europe and the US</p>
+        <p class="about">I’ve been designing digital products since 2013. I’m currently a Lead Designer at Q agency. I also design and build my own developer tools.</p>
+        <p class="status">
+          <span>Zagreb, Croatia<time class="local-time" hidden></time></span>
+          <span class="availability">Open to remote roles in Europe and the US</span>
+        </p>
       </header>
 
       <section class="work" aria-labelledby="selected-work">
@@ -103,10 +107,7 @@
             <h3>Inspect</h3>
             <span class="meta">Independent project · macOS</span>
           </div>
-          <div class="prose">
-            <p>When I moved from Webflow to Cursor, I missed being able to click a heading and adjust its size by eye. Asking an agent to move something 20 pixels took longer than making the change myself.</p>
-            <p>So I designed and built Inspect. Select an element in a local project, adjust its padding, and Inspect writes the change directly to the CSS rule or Tailwind class that controls it. Going from <code>p-6</code> to <code>p-8</code> takes no prompt and uses no tokens.</p>
-          </div>
+          <p class="summary">Adjust spacing by eye. Inspect updates your CSS or Tailwind classes.</p>
           <figure class="shots">
             <a class="frame frame-video" href="./public/media/inspect-demo.mp4" data-kind="video" data-caption="Inspect · Visual editing" aria-label="Play the 17-second Inspect demo">
               <img src="./public/media/inspect-poster.webp" width="1440" height="900" alt="Inspect with Pages and Layers on the left, ChargeOut desktop and mobile previews in the centre, and style controls on the right" fetchpriority="high" />
@@ -114,6 +115,10 @@
             </a>
             <figcaption>Using Inspect to fine-tune <a href="#chargeout">ChargeOut</a>, another project of mine.</figcaption>
           </figure>
+          <div class="prose">
+            <p>When I moved from Webflow to Cursor, I missed being able to adjust spacing by eye. Asking an agent to move something 20 pixels took longer than making the change myself.</p>
+            <p>Now I can select an element and change its padding from <code>p-6</code> to <code>p-8</code> without writing a prompt or spending tokens.</p>
+          </div>
         </article>
 
         <article id="grayjay">
@@ -122,11 +127,7 @@
             <h3>Grayjay by FUTO</h3>
             <span class="meta">Product Designer (Contract) · Desktop &amp; web</span>
           </div>
-          <div class="prose">
-            <p>I led design for Grayjay’s first desktop app, defining its navigation, player controls, and visual language. I also designed and built the product website and later redesigned it.</p>
-            <p>I designed the mini player so you can browse while watching. Click a creator’s name and their channel opens while the video keeps playing in the corner.</p>
-            <p>Working directly with FUTO’s engineers, I helped bring Grayjay from Android to Windows, macOS, and Linux. The Linux version has passed 55,000 installs on Flathub.</p>
-          </div>
+          <p class="summary">I led design for Grayjay’s first desktop app. The Linux version has passed <strong>55,000 installs</strong> on Flathub.</p>
           <div class="shots shots-3">
             <a class="frame feed" href="./public/media/grayjay-feed.webp" data-caption="Grayjay · Unified feed" aria-label="Enlarge Grayjay’s unified feed">
               <img src="./public/media/grayjay-feed.webp" width="1532" height="1017" alt="Grayjay on desktop and mobile with videos from several platforms in one feed" loading="lazy" />
@@ -137,6 +138,10 @@
             <a class="frame feature downloads" href="./public/media/grayjay-offline.webp" data-caption="Grayjay · Offline playback" aria-label="Enlarge Grayjay’s downloads">
               <img src="./public/media/grayjay-offline.webp" width="1320" height="876" alt="Downloaded videos and storage usage on desktop and mobile" loading="lazy" />
             </a>
+          </div>
+          <div class="prose">
+            <p>I worked with FUTO’s engineers to bring Grayjay from Android to Windows, macOS, and Linux. I designed the navigation and player controls. I also designed, built and later redesigned the product website.</p>
+            <p>I designed the mini player so you can browse while watching. Click a creator’s name and their channel opens while the video keeps playing in the corner.</p>
           </div>
           <div class="project-links">
             <a class="text-link" href="https://grayjay.app/" target="_blank" rel="noopener noreferrer">Grayjay website<svg class="icon" aria-hidden="true"><use href="#external"/></svg><span class="sr-only"> (opens in a new tab)</span></a>
@@ -150,32 +155,23 @@
             <h3>ChargeOut</h3>
             <span class="meta">Independent project · Design &amp; development</span>
           </div>
-          <div class="prose">
-            <p>Two EV chargers can list the same price per kWh and still cost you different amounts. The total can depend on how long you stay plugged in and how you pay.</p>
-            <p>I researched and modelled pricing rules across 14 operators in Croatia. Then I designed and built ChargeOut so drivers can compare the cost of the same session, like charging from 10% to 80%, across networks.</p>
-          </div>
-          <div class="shots shots-2">
-            <a class="frame" href="./public/media/chargeout-1.png" data-dark-src="./public/media/chargeout-1-dark.png" data-caption="ChargeOut · Homepage" aria-label="View ChargeOut screenshots, starting with the homepage">
-              <img src="./public/media/chargeout-1.png" width="1440" height="1040" alt="ChargeOut homepage with tools for comparing rates, payment methods, and charging costs" loading="lazy" />
-            </a>
-            <a class="frame" href="./public/media/chargeout-2.png" data-dark-src="./public/media/chargeout-2-dark.png" data-caption="ChargeOut · Session comparison" aria-label="Enlarge the charging cost comparison">
+          <p class="summary">I designed and built ChargeOut so EV drivers can compare the cost of the same charging session across <strong>14 operators in Croatia</strong>.</p>
+          <figure class="shots shots-2">
+            <a class="frame comparison" href="./public/media/chargeout-2.png" data-dark-src="./public/media/chargeout-2-dark.png" data-caption="ChargeOut · Session comparison" aria-label="View ChargeOut screenshots, starting with the charging cost comparison">
               <img src="./public/media/chargeout-2.png" width="1440" height="900" alt="Charging from 10% to 80%, with operators ranked by total cost for the same session" loading="lazy" />
             </a>
+            <a class="frame" href="./public/media/chargeout-1.png" data-dark-src="./public/media/chargeout-1-dark.png" data-caption="ChargeOut · Homepage" aria-label="Enlarge the ChargeOut homepage">
+              <img src="./public/media/chargeout-1.png" width="1440" height="1040" alt="ChargeOut homepage with tools for comparing rates, payment methods, and charging costs" loading="lazy" />
+            </a>
+            <figcaption>In this example, charging from 10% to 80% costs €9.80 with espoTs and €15.40 with Qelo.</figcaption>
+          </figure>
+          <div class="prose">
+            <p>Two chargers can list the same price per kWh and still cost you different amounts. I modelled each operator’s pricing rules to account for how long you stay plugged in and how you pay.</p>
           </div>
           <div class="project-links">
             <a class="text-link" href="https://chargeout.eu" target="_blank" rel="noopener noreferrer">Visit ChargeOut<svg class="icon" aria-hidden="true"><use href="#external"/></svg><span class="sr-only"> (opens in a new tab)</span></a>
           </div>
         </article>
-      </section>
-
-      <section class="detail">
-        <h2>Previously</h2>
-        <div class="prose">
-          <h3>Major UK news publisher</h3>
-          <p class="meta">Senior Product Designer · 5 years · Under NDA</p>
-          <p>I worked across the publisher’s flagship website and mobile app, introducing dark mode on mobile and rolling out a shared design system across both platforms.</p>
-          <p>For the publisher’s personal finance site, I built the design system from scratch and launched a new tool for comparing financial products.</p>
-        </div>
       </section>
 
       <section class="detail">
@@ -212,8 +208,9 @@
           <a class="text-link" href="#top">Back to top<svg class="icon up" aria-hidden="true"><use href="#arrow"/></svg></a>
         </div>
         <details id="privacy">
-          <summary>Privacy <span id="analytics-status">Analytics off</span></summary>
+          <summary>Privacy</summary>
           <div class="prose">
+            <p id="analytics-status" role="status">Analytics off</p>
             <p id="analytics-info">With your permission, I use self-hosted Umami to count visits and see which countries, regions and cities visitors come from. Umami uses your IP address and browser information to estimate your location and distinguish visits. It doesn’t store your IP address in the analytics record.</p>
             <label class="analytics-choice" hidden>
               <input type="checkbox" id="analytics-choice" aria-describedby="analytics-info analytics-storage" autocomplete="off" />
@@ -229,7 +226,7 @@
 
     <aside class="consent" aria-label="Visitor analytics" hidden>
       <div class="consent-inner">
-        <p>Can I use Umami to count visits by city? No tracking cookies. <a href="#privacy">Privacy</a></p>
+        <p>May I count visits by city with Umami? <a href="#privacy">Privacy</a></p>
         <div class="consent-actions">
           <button type="button" value="accept">Accept</button>
           <button type="button" value="decline">Decline</button>
